@@ -1,8 +1,9 @@
-# BroMonitor
+# BroMonitor — Class 12 PCB
 
-GitHub: https://github.com/AvnishRana25/BroMonitor
+GitHub: https://github.com/AvnishRana25/Brotracker-PCB
+Live: https://brotracker-pcb.vercel.app
 
-A study tracker for one Class 12 PCB brother and his father. Single household, three roles (`student`, `guardian`, `admin`), no SaaS scaffolding, deploys to Vercel.
+A study tracker for one Class 12 PCB (Physics, Chemistry, Biology) brother and his father. Single household, three roles (`student`, `guardian`, `admin`), no SaaS scaffolding, deploys to Vercel.
 
 ## What it tracks
 
@@ -16,7 +17,7 @@ A study tracker for one Class 12 PCB brother and his father. Single household, t
 - **Subjects** — full NCERT Class 12 syllabus seeded for Physics, Chemistry, Biology. Each chapter has its standard topic list. Mark each topic with a status (not started → class taught → self studied → problems done → revised → mastered), confidence (0–5), problems solved, mistakes made.
 - **Tests** — log past tests with subject-wise breakdown; schedule upcoming tests with date / type / max marks / duration / subject + chapter syllabus / prep plan.
 - **Doubts** — open queue with subject, chapter, topic and **optional image of the problem** (snap a photo from the textbook). The image is uploaded to Cloudinary and sent to Gemini Vision when "Ask AI" is clicked, so the brother can solve handwritten / printed problems just by photographing them.
-- **AI Doubt Solver** — Gemini gives a Class-11-appropriate step-by-step first-pass. When an image is attached, the prompt makes Gemini transcribe what it sees before solving, so accuracy is self-checked. The answer is shown with a clear "low confidence" chip when Gemini flagged uncertainty.
+- **AI Doubt Solver** — Gemini gives a Class-12-appropriate step-by-step first-pass. When an image is attached, the prompt makes Gemini transcribe what it sees before solving, so accuracy is self-checked. The answer is shown with a clear "low confidence" chip when Gemini flagged uncertainty.
 - **AI reports** (`/reports`, guardian/admin) — three flavours, all idempotent and emailable:
   - **Weekly** — every Sunday, ~200-word plain-English narrative for father. Hours, mastery, tests, doubts, wellbeing, missed logs. One strength, one concern, one action.
   - **Monthly** — month-over-month synthesis with hours/test-score deltas, subject balance, mastery growth, consistency streaks, next-month focus.
@@ -65,7 +66,8 @@ This is the path that lets father / brother / you open it from any device on any
 In the Vercel dashboard:
 
 1. **Storage → Create database → Postgres (Neon)**.
-2. Connect it to this project. Vercel writes `DATABASE_URL` and `DIRECT_DATABASE_URL` automatically into the project's env vars.
+2. Connect it to this project. The Vercel–Neon integration writes `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) into the project's env vars.
+3. **Gotcha:** the integration does **not** create `DIRECT_DATABASE_URL`, which this app's Prisma schema requires. Add it manually under Settings → Environment Variables, set to the same value as `DATABASE_URL_UNPOOLED`. Skipping this crashes the app at runtime with "environment variable not found: DIRECT_DATABASE_URL".
 
 ### 2. Provision Cloudinary
 
@@ -74,11 +76,12 @@ In the Vercel dashboard:
 
 ### 3. Set every env var in Vercel
 
-Project → Settings → Environment Variables. Paste each row from `.env.example`:
+Project → Settings → Environment Variables. Paste each row below. To avoid entering ~18 vars by hand, you can instead fill a local `.env` and bulk-push the non-DB vars with `bash scripts/push-env-to-vercel.sh` (requires `vercel login` + `vercel link`; it deliberately skips the DB vars so it never clobbers the Neon integration).
 
 | Var                                            | Where to get it                                                 |
 | ---------------------------------------------- | --------------------------------------------------------------- |
-| `DATABASE_URL`, `DIRECT_DATABASE_URL`          | Vercel Postgres integration (auto-populated)                    |
+| `DATABASE_URL`                                 | Vercel–Neon integration (auto-populated, pooled)                |
+| `DIRECT_DATABASE_URL`                          | Add manually = value of `DATABASE_URL_UNPOOLED` (see step 1.3)   |
 | `APP_SECRET`                                   | Generate: `openssl rand -hex 32`                                |
 | `PIN_STUDENT`, `PIN_GUARDIAN`, `PIN_ADMIN`     | Anything you want                                               |
 | `GEMINI_API_KEY`                               | https://aistudio.google.com/app/apikey                          |

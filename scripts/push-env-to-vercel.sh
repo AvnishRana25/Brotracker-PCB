@@ -25,6 +25,8 @@ while IFS= read -r line || [ -n "$line" ]; do
   fi
   # skip empty values
   [ -z "$val" ] && { echo "skip  $key (empty)"; continue; }
+  # skip DB vars — provided by the Vercel<->Neon integration, don't clobber
+  case "$key" in DATABASE_URL|DIRECT_DATABASE_URL) echo "skip  $key (Neon integration owns this)"; continue;; esac
 
   # remove if present (ignore failure), then add
   vercel env rm "$key" "$TARGET" -y >/dev/null 2>&1 || true
