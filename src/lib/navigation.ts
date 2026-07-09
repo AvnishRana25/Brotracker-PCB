@@ -20,7 +20,7 @@ export type HubItem = {
   roles: Role[];
   /** Larger tile on the hub grid */
   featured?: boolean;
-  accent: "accent" | "good" | "warn" | "physics" | "chemistry" | "maths";
+  accent: "accent" | "good" | "warn" | "physics" | "chemistry" | "biology";
 };
 
 const HUB_ITEMS: HubItem[] = [
@@ -64,7 +64,7 @@ const HUB_ITEMS: HubItem[] = [
     description: "Schedule exams, log scores, AI briefs",
     icon: ClipboardList,
     roles: ["student", "guardian", "admin"],
-    accent: "maths",
+    accent: "biology",
   },
   {
     href: "/doubts",

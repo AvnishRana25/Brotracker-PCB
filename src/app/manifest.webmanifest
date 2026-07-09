@@ -1,7 +1,7 @@
 {
   "name": "BroMonitor",
   "short_name": "BroMonitor",
-  "description": "Class 11 progress tracker — daily school + coaching logs, tests, doubts, and alerts.",
+  "description": "Class 12 PCB progress tracker — daily school + coaching logs, tests, doubts, and alerts.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

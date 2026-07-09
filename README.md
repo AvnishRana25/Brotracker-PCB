@@ -2,7 +2,7 @@
 
 GitHub: https://github.com/AvnishRana25/BroMonitor
 
-A study tracker for one Class 11 brother and his father. Single household, three roles (`student`, `guardian`, `admin`), no SaaS scaffolding, deploys to Vercel.
+A study tracker for one Class 12 PCB brother and his father. Single household, three roles (`student`, `guardian`, `admin`), no SaaS scaffolding, deploys to Vercel.
 
 ## What it tracks
 
@@ -13,7 +13,7 @@ A study tracker for one Class 11 brother and his father. Single household, three
 - **Weekly plan** (`/plan`, guardian/admin) — Monday-of-week per-subject hour targets, tests goal, revision sessions goal. The dashboard compares this against actual tracked time and fires a `plan_behind` alert when reality drifts.
 - **Alerts** (`/alerts`, guardian/admin) — a deterministic 14-rule engine (`src/lib/rules.ts`). Acknowledge, snooze (1 h → 1 week), or permanently dismiss. Active alerts are grouped by category (Wellbeing / Outcomes / Trust / etc.) for fast scan. Bulk-ack lets father catch up after a few days away. Snoozed alerts hide automatically and re-appear after their deadline.
 - **Father's notes** — `GuardianComment` lets father leave general or day-specific notes. Brother sees them inline on the dashboard. Two-way artifact, not just surveillance.
-- **Subjects** — full NCERT Class 11 syllabus seeded for Physics, Chemistry, Maths. Each chapter has its standard topic list. Mark each topic with a status (not started → class taught → self studied → problems done → revised → mastered), confidence (0–5), problems solved, mistakes made.
+- **Subjects** — full NCERT Class 12 syllabus seeded for Physics, Chemistry, Biology. Each chapter has its standard topic list. Mark each topic with a status (not started → class taught → self studied → problems done → revised → mastered), confidence (0–5), problems solved, mistakes made.
 - **Tests** — log past tests with subject-wise breakdown; schedule upcoming tests with date / type / max marks / duration / subject + chapter syllabus / prep plan.
 - **Doubts** — open queue with subject, chapter, topic and **optional image of the problem** (snap a photo from the textbook). The image is uploaded to Cloudinary and sent to Gemini Vision when "Ask AI" is clicked, so the brother can solve handwritten / printed problems just by photographing them.
 - **AI Doubt Solver** — Gemini gives a Class-11-appropriate step-by-step first-pass. When an image is attached, the prompt makes Gemini transcribe what it sees before solving, so accuracy is self-checked. The answer is shown with a clear "low confidence" chip when Gemini flagged uncertainty.

@@ -32,10 +32,10 @@ const accentStyles: Record<
     bg: "bg-chemistry/10",
     icon: "text-chemistry",
   },
-  maths: {
-    border: "border-maths/35 hover:border-maths/55",
-    bg: "bg-maths/10",
-    icon: "text-maths",
+  biology: {
+    border: "border-biology/35 hover:border-biology/55",
+    bg: "bg-biology/10",
+    icon: "text-biology",
   },
 };
 

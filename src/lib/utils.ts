@@ -37,7 +37,7 @@ export function daysAgo(n: number) {
   return d;
 }
 
-// Monday-of-week, local midnight. JEE prep aligns with school weeks (Mon-Sun),
+// Monday-of-week, local midnight. NEET prep aligns with school weeks (Mon-Sun),
 // and Indian timezone makes a US-style Sunday-start awkward. Pick Mon and move on.
 export function weekStart(d: Date = new Date()): Date {
   const x = new Date(d);

@@ -26,7 +26,7 @@ const config: Config = {
         },
         physics: "#5aa9ff",
         chemistry: "#5fd0a3",
-        maths: "#ffb86b",
+        biology: "#ff8fb1",
         good: "#52d195",
         warn: "#ffb86b",
         bad: "#ff6b6b",

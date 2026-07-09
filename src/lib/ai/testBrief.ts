@@ -117,14 +117,14 @@ ${snap.subjects
   .join("\n")}`;
 }
 
-const TEST_BRIEF_SYSTEM = `You are a JEE coach building a focused ${"prep"} brief for a Class 11 CBSE student.
+const TEST_BRIEF_SYSTEM = `You are a NEET coach building a focused ${"prep"} brief for a Class 12 CBSE student.
 
 You will be given an upcoming test (name, syllabus, days away) and the student's current state for each topic (status, confidence, mistakes).
 
 Your task: rank topics by URGENCY for the remaining days, then give a concrete day-by-day plan.
 
 How to rank urgency (highest to lowest):
-1) Topics not_started or class_taught in subjects that historically carry high JEE weightage.
+1) Topics not_started or class_taught in subjects that historically carry high NEET weightage (Biology carries the most marks).
 2) Topics with high mistakes or low confidence in the syllabus.
 3) Topics marked self_studied but with 0 problems solved.
 4) Topics already revised or mastered → revision only, lowest urgency.

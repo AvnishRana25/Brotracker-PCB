@@ -1,4 +1,4 @@
-// BroMonitor — class 11 daily progress tracker (school + coaching)
+// BroMonitor — class 12 PCB daily progress tracker (school + coaching)
 generator client {
   provider = "prisma-client-js"
 }
@@ -15,7 +15,7 @@ datasource db {
 model Student {
   id        String   @id @default(cuid())
   name      String
-  className String   @default("11")
+  className String   @default("12")
   board     String   @default("CBSE")
   school    String?
   coaching  String?
@@ -25,8 +25,8 @@ model Student {
 
 model Subject {
   id                    String                  @id @default(cuid())
-  name                  String                  @unique // Physics, Chemistry, Maths
-  short                 String                  @unique // P, C, M
+  name                  String                  @unique // Physics, Chemistry, Biology
+  short                 String                  @unique // P, C, B
   color                 String
   chapters              Chapter[]
   testScores            TestScore[]

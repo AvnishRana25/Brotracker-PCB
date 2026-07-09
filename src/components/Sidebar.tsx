@@ -46,7 +46,7 @@ export function Sidebar({ role }: { role: Role }) {
         </div>
         <div>
           <div className="font-semibold leading-none">BroMonitor</div>
-          <div className="text-[11px] text-ink-faint mt-1">Class 11 daily tracker</div>
+          <div className="text-[11px] text-ink-faint mt-1">Class 12 PCB daily tracker</div>
         </div>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">

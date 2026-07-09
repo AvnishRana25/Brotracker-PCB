@@ -235,7 +235,7 @@ function lowSleepStreak(ctx: Ctx): RuleOutput[] {
       severity: streak >= 5 ? "red" : "warn",
       dedupeKey: `low_sleep_streak`,
       title: `Sleep below 6h for ${streak} days running`,
-      body: `Class 11 + JEE prep with chronic sleep deficit is the textbook burnout setup.`,
+      body: `Class 12 + NEET prep with chronic sleep deficit is the textbook burnout setup.`,
       suggestion: "Cap evening self-study at 10:30 PM for a few nights.",
       payload: { streak },
     },

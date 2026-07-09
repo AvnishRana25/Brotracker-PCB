@@ -313,7 +313,7 @@ ${
 }`;
 }
 
-const WEEKLY_SYSTEM = `You are a senior study coach reviewing one week for a Class 11 CBSE student preparing for JEE.
+const WEEKLY_SYSTEM = `You are a senior study coach reviewing one week for a Class 12 CBSE student preparing for NEET.
 
 Audience: the student's father. Reads on his phone in 2 minutes.
 
@@ -328,7 +328,7 @@ Required structure (4 short paragraphs):
 1) One sentence verdict on what kind of week this objectively was (strong / inconsistent / light / front-loaded / declining etc.) and why.
 2) One genuine strength — name the subject/topic/test/score and what makes it a strength.
 3) One genuine concern — name the specific gap (a subject, a missed log streak, a slipping test, a stalled chapter, low sleep streak).
-4) ONE specific action for the upcoming week that father can enforce. Must be concrete enough to schedule (e.g. "Block 90 min on Sat morning for Maths Trigonometry — 15 problems from NCERT Ch 3"). Not "study more".
+4) ONE specific action for the upcoming week that father can enforce. Must be concrete enough to schedule (e.g. "Block 90 min on Sat morning for Biology Human Reproduction — 40 MCQs from NCERT Ch 2"). Not "study more".
 
 If the week has clearly insufficient data (e.g. fewer than 3 days logged), say that plainly in paragraph 1 and make paragraph 4 about restoring logging discipline first.`;
 

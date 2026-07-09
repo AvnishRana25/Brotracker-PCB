@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { currentRole } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "BroMonitor — Class 11 progress tracker",
+  title: "BroMonitor — Class 12 PCB progress tracker",
   description:
     "A guardian dashboard to monitor daily school and coaching progress.",
   manifest: "/manifest.webmanifest",
